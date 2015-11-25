@@ -12,14 +12,14 @@ Hardware
 An extension device is connected to the Move via the [[Extension Socket|HardwareAndFirmware#Extension_Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
 
  
-!(Move EXT Port)[http://wiki.moveonpc.googlecode.com/git/extension_port.jpg]
+![Move EXT Port](http://wiki.moveonpc.googlecode.com/git/extension_port.jpg)
 *Move's EXT Port (with pins subsequently labeled)*
 
-!(Sharp Shooter EXT Plug)[http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg]
+![Sharp Shooter EXT Plug](http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg)
 Sharp Shooter's EXT Plug (with pins subsequently labeled)
 
 | Move's EXT pin (J15 in schematic) | Device's EXT pin | Function                                                |
-|===================================|==================|=========================================================|
+|-----------------------------------|------------------|---------------------------------------------------------|
 | 1                                 | —                | —                                                       |
 | 2                                 | 1                | VCC (3.2 V)                                             |
 | 3                                 | 2                | ~ENABLE (signals that an EXT device was plugged in/out) |
@@ -32,11 +32,11 @@ Sharp Shooter's EXT Plug (with pins subsequently labeled)
 The Move's EXT interface is not enabled by default, presumably to save battery power. It will only be switched on if the Move is connected to a host via Bluetooth and if its ~ENABLE pin is pulled to GND. By default, it is pulled high by the Move's internal pull-up resistors. The Sharp Shooter and Racing Wheel have this pin hard-wired to GND, so the EXT interface will be enabled as soon as these extension devices are plugged into the Move. Unplugging them will disable the EXT interface again.
 
 Protocol
-========
+--------
 The descriptions in this section assume that you are familiar with I²C. The following notation will be used:
 
 | Symbol | Description              |
-|========|==========================|
+|--------|--------------------------|
 | S      | Start Condition          |
 | Rs     | Repeated Start Condition |
 | P      | Stop Condition           |
@@ -58,7 +58,7 @@ The Move requests 256 bytes from feature 0x00 of the extension device which must
 These 256 bytes of data allow the extension device to configure the Move. It can also be retrieved by the host (the PS3, for example) by using [[Feature Report 0xE0]]. The data is organized in 3 blocks:
 
 | Byte offset | Name      | Description                                 |
-|=============|===========|=============================================|
+|-------------|-----------|---------------------------------------------|
 | 0x00        | `ExtInfo` | extension device ID, remaining data unknown |
 | 0x40        | `ExtOut`  | config data for receiving from the Move     |
 | 0xA0        | `ExtIn`   | config data for sending to the Move         |
@@ -74,7 +74,7 @@ This part of the configuration gives the Move blobs of arbitrary data, each of w
 The `ExtOut` block is a list of variable-length descriptor items, each item comprising the following fields:
 
 | Byte offset |  Name       | Description                         |
-|=============|=============|=====================================|
+|-------------|-------------|-------------------------------------|
 | 0x00        | `slaveAddr` | target I²C slave address            |
 | 0x01        | `featureId` | numerical identifier of the feature |
 | 0x02        | `dataLen`   | number of bytes in the next field   |
@@ -98,7 +98,7 @@ In order to make the extension device's feature data (e.g. the Sharp Shooter's b
 The `ExtIn` block is an array of descriptor items, each item having a fixed size of 5 bytes:
 
 | Byte offset | Name        |  Description                         |
-|=============|=============|======================================|
+|-------------|-------------|--------------------------------------|
 | 0x00        | `slaveAddr` | target I²C slave address             |
 | 0x01        | `featureId` | numerical identifier of the feature  |
 | 0x02        | `dataLen`   | number of bytes in response          |
@@ -116,7 +116,7 @@ The `dataLen` field tells the Move how many bytes to expect as answer to this fe
 The `mergeMode` field sets the operator used for merging the feature data with the regular data in the Input Report:
 
 | Value | Description                      |
-|=======|==================================|
+|-------|----------------------------------|
 | 0x00  | NOP (do not merge)               |
 | 0x01  | OR                               |
 | 0x02  | AND                              |
