@@ -1,6 +1,6 @@
 Introduction
 ============
-The Move features an [[Extension Socket|HardwareAndFirmware#Extension_Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [I²C](http://en.wikipedia.org/wiki/I%C2%B2C) interface, with the Move acting as master node and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
+The Move features an [[Extension Socket|Hardware-and-Firmware#Extension_Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [I²C](http://en.wikipedia.org/wiki/I%C2%B2C) interface, with the Move acting as master node and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
 
 These are the known official extension devices for the Move:
 
@@ -9,7 +9,7 @@ These are the known official extension devices for the Move:
 
 Hardware
 ========
-An extension device is connected to the Move via the [[Extension Socket|HardwareAndFirmware#Extension_Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
+An extension device is connected to the Move via the [[Extension Socket|Hardware-and-Firmware#Extension_Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
 
  
 ![Move EXT Port](http://wiki.moveonpc.googlecode.com/git/extension_port.jpg)
