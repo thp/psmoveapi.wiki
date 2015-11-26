@@ -33,6 +33,7 @@ The Sharp Shooter uses the slave address 0xA0 – the read/write bit is included
 The default responses are 0x00. But depending on which Sharp Shooter buttons are currently pressed, certain bits in the responses are set:
 
 |          |      |      |      |      |      |      | Sharp Shooter button state |
+|----------|------|------|------|------|------|------|----------------------------|
 | Query    | 0x02 | 0x03 | 0x04 | 0x05 | 0x06 | 0x07 |                            |
 | Response |      |      |      |      |      | 0x01 | *Weapon 1* selected        |
 | Response |      |      |      |      |      | 0x02 | *Weapon 2* selected        |
@@ -77,7 +78,7 @@ Pressing the *Triangle* or the *Square* button has the same effect as pressing t
 
 Hardware
 ========
-For the EXT interface's pinout and description see [[Extension Devices#Hardware | Extension-Devices#Hardware]].
+For the EXT interface's pinout and description see [[Extension Devices#Hardware | Extension-Devices#hardware]].
 
 ![](http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_top.jpg)  
 *Sharp Shooter board, top side*
